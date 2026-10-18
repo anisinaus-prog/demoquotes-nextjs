@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { suburbsOfSydney, suburbLinks } from '@/app/data/suburbs';
 import { getSuburbAsbestosRemovalContent } from '@/app/data/suburbContent';
-import type { Metadata } from 'next';
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
