@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import { useState, useEffect, useRef } from 'react';
 import { useLoadScript } from '@react-google-maps/api';
 import AddressAutocompleteInput from '@/components/AddressAutocompleteInput';
@@ -463,7 +464,10 @@ export default function AsbestosRemovalPage() {
 
           <p className="mt-6 text-xl text-orange-50">
             Contact our asbestos specialists today for safe and compliant
-            removal services.
+            removal services in <Link
+                  href={`/services/asbestos-removal/sydney/`}
+                  className="font-semibold underline"
+                >Sydney</Link>.
           </p>
 
           <div className="mt-10">

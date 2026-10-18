@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from "next/link";
 import { cities } from '@/app/data/cities';
 
 type Props = {
@@ -394,7 +395,16 @@ export default function Page({
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-orange-50">
             Tell us about your property and asbestos removal
             requirements. Request quotes from suitable contractors
-            for your project.
+            for your project in <Link
+                  href={`/services/asbestos-removal/sydney/blacktown/`}
+                  className="font-semibold underline"
+                >Blacktown</Link>, <Link
+                  href={`/services/asbestos-removal/sydney/penrith/`}
+                  className="font-semibold underline"
+                >Penrith</Link>, <Link
+                  href={`/services/asbestos-removal/sydney/matraville/`}
+                  className="font-semibold underline"
+                >Matraville</Link> etc.
           </p>
 
           <div className="mt-8">

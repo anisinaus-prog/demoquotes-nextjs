@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from "next/link";
 import {cities } from '@/app/data/cities';
 
 type Props = {
@@ -199,7 +200,16 @@ export default function Page({ params }: { params: { city: string } }) {
           </h2>
           
           <p className="mt-5 text-lg text-orange-50">
-            Looking for demolition quotes in your local area? DemoQuotes helps property owners compare demolition contractors across Sydney. We connect customers with contractors who service areas including Blacktown, Campbelltown, Liverpool, Parramatta, Penrith and surrounding suburbs.
+            Looking for demolition quotes in your local area? DemoQuotes helps property owners compare demolition contractors across Sydney. We connect customers with contractors who service areas and surrounding suburbs like <Link
+                  href={`/services/house-demolition/sydney/blacktown/`}
+                  className="font-semibold underline"
+                >Blacktown</Link>, <Link
+                  href={`/services/house-demolition/sydney/penrith/`}
+                  className="font-semibold underline"
+                >Penrith</Link>, <Link
+                  href={`/services/house-demolition/sydney/matraville/`}
+                  className="font-semibold underline"
+                >Matraville</Link> etc.
             <br/>
             Get a fast, free, no-obligation quote from local experts.
           </p>

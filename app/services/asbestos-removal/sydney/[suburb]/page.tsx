@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
-
-import { suburbsOfSydney } from '@/app/data/suburbs';
+import { suburbsOfSydney, suburbLinks } from '@/app/data/suburbs';
 import { getSuburbAsbestosRemovalContent } from '@/app/data/suburbContent';
+import type { Metadata } from 'next';
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: {
@@ -19,6 +21,15 @@ export function generateStaticParams() {
     suburb,
   }));
 }
+
+const getRelatedSuburbs = (suburb: string) =>
+  (suburbLinks[suburb] ?? [])
+    .filter(
+      (relatedSuburb) =>
+        relatedSuburb !== suburb &&
+        suburbsOfSydney.includes(relatedSuburb)
+    )
+    .slice(0, 6);
 
 export async function generateMetadata({
   params,
@@ -58,6 +69,7 @@ export default function Page({ params }: Props) {
   }
 
   const suburbName = formatName(suburb);
+  const relatedSuburbs = getRelatedSuburbs(suburb);
 
   return (
     <main>
@@ -78,7 +90,7 @@ export default function Page({ params }: Props) {
             Need asbestos removal in {suburbName}? Find experienced
             asbestos removal contractors for residential house and property development
             projects. Compare quotes and find the right professional for
-            your asbestos removal needs.
+            your asbestos removal needs. Get free quotes fo other areas like {suburbName}.
           </p>
 
           <div className="mt-10">
@@ -337,6 +349,58 @@ export default function Page({ params }: Props) {
         </div>
       </section>
 
+      {/* RELATED SYDNEY AREAS */}
+      {relatedSuburbs.length > 0 && (
+        <section className="border-y border-slate-200 bg-slate-50 py-20">
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+
+            <h2 className="text-3xl font-extrabold text-slate-900">
+              Asbestos Removal in Nearby Sydney Areas
+            </h2>
+
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+              Looking for asbestos removal contractors in other areas of  <Link
+                  href={`/services/asbestos-removal/sydney/`}
+                  className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+                >Sydney</Link>?
+              Explore nearby locations to find more local service
+              information and request free quotes.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {relatedSuburbs.map((relatedSuburb) => (
+                <Link
+                  key={relatedSuburb}
+                  href={`/services/asbestos-removal/sydney/${relatedSuburb}`}
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-orange-700 transition hover:border-orange-300 hover:bg-orange-50"
+                >
+                  Asbestos Removal {formatName(relatedSuburb)}
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-8 text-base leading-7 text-slate-700">
+              Get free quotes for other areas like{' '}
+
+              {relatedSuburbs.slice(0, 3).map((relatedSuburb, index) => (
+                <span key={relatedSuburb}>
+                  <Link
+                    href={`/services/asbestos-removal/sydney/${relatedSuburb}`}
+                    className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+                  >
+                    {formatName(relatedSuburb)}
+                  </Link>
+
+                  {index === 0 && ', '}
+                  {index === 1 && ' and '}
+                  {index === 2 && '.'}
+                </span>
+              ))}
+            </p>
+
+          </div>
+        </section>
+      )}
 
       {/* CTA */}
       <section className="bg-gradient-to-r from-orange-600 to-orange-500 py-20 text-white">

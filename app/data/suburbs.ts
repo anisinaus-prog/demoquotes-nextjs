@@ -1,3 +1,4 @@
+
 export const suburbsOfSydney = [
   'blacktown',
   'penrith',
@@ -75,6 +76,7 @@ export const suburbsOfSydney = [
   'yennora',
   'balmain',
   'mascot',
+  
 ];
 
 export const suburbLinks: Record<string, string[]> = {

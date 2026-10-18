@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { suburbsOfSydney } from '@/app/data/suburbs';
+import { suburbsOfSydney, suburbLinks } from '@/app/data/suburbs';
 import { getSuburbDemolitionContent } from '@/app/data/suburbContent';
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type Props = {
   params: {
@@ -18,6 +20,14 @@ export function generateStaticParams() {
     suburb,
   }));
 }
+const getRelatedSuburbs = (suburb: string) =>
+  (suburbLinks[suburb] ?? [])
+    .filter(
+      (relatedSuburb) =>
+        relatedSuburb !== suburb &&
+        suburbsOfSydney.includes(relatedSuburb)
+    )
+    .slice(0, 6);
 
 export async function generateMetadata({
   params,
@@ -33,6 +43,7 @@ export async function generateMetadata({
   }
 
   const suburbName = formatName(suburb);
+
 
   return {
     title: `Get Free Quotes for House Demolition in ${suburbName}`,
@@ -57,6 +68,7 @@ export default function Page({ params }: Props) {
   }
 
   const suburbName = formatName(suburb);
+  const relatedSuburbs = getRelatedSuburbs(suburb);
 
   return (
     <main>
@@ -212,6 +224,60 @@ export default function Page({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* RELATED SYDNEY AREAS */}
+      {relatedSuburbs.length > 0 && (
+        <section className="border-y border-slate-200 bg-slate-50 py-20">
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+
+            <h2 className="text-3xl font-extrabold text-slate-900">
+              House Demolition in Nearby Sydney Areas
+            </h2>
+
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+              Planning to demolish a house in another  <Link
+                    href={`/services/house-demolition/sydney/`}
+                    className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+                  >Sydney</Link>  suburb?
+              Explore nearby areas to learn about house demolition services
+              and request free quotes from local demolition contractors.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              {relatedSuburbs.map((relatedSuburb) => (
+                <Link
+                  key={relatedSuburb}
+                  href={`/services/house-demolition/sydney/${relatedSuburb}`}
+                  className="rounded-xl border border-slate-200 bg-white px-4 py-3 font-medium text-orange-700 transition hover:border-orange-300 hover:bg-orange-50"
+                >
+                  House Demolition {formatName(relatedSuburb)}
+                </Link>
+              ))}
+            </div>
+
+            <p className="mt-8 text-base leading-7 text-slate-700">
+              Get free house demolition quotes in nearby areas such as{' '}
+
+              {relatedSuburbs.slice(0, 3).map((relatedSuburb, index) => (
+                <span key={relatedSuburb}>
+                  <Link
+                    href={`/services/house-demolition/sydney/${relatedSuburb}`}
+                    className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+                  >
+                    {formatName(relatedSuburb)}
+                  </Link>
+
+                  {index === 0 && ', '}
+                  {index === 1 && ' and '}
+                  {index === 2 && '.'}
+                </span>
+              ))}
+            </p>
+
+          </div>
+        </section>
+      )}
+
 
       {/* CTA */}
       <section className="bg-gradient-to-r from-orange-600 to-orange-500 py-20 text-white">
