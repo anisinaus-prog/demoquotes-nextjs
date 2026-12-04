@@ -395,7 +395,11 @@ export default function Page({
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-orange-50">
             Tell us about your property and asbestos removal
             requirements. Request quotes from suitable contractors
-            for your project in <Link
+            for your project in 
+            <Link
+                  href={`/services/asbestos-removal/sydney/sydney-cbd/`}
+                  className="font-semibold underline"
+                >Sydney CBD</Link>, <Link
                   href={`/services/asbestos-removal/sydney/blacktown/`}
                   className="font-semibold underline"
                 >Blacktown</Link>, <Link

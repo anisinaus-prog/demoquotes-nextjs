@@ -1,5 +1,5 @@
 'use client';
-
+import Link from "next/link";
 import { useState, useEffect, useRef } from 'react';
 import { useLoadScript } from '@react-google-maps/api';
 import DemolitionCalculator from '@/components/HouseDemolitionCalculator';
@@ -401,9 +401,27 @@ export default function HouseDemolition() {
             Ready to Demolish Your House Safely?
           </h2>
 
-          <p className="mt-6 text-xl text-orange-50">
-            Get a free, no-obligation house demolition quote today.
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-orange-50">
+            Tell us about your property and house demolition
+            requirements. Request quotes from suitable contractors
+            for your project in <Link
+                  href={`/services/house-demolition/Sydney/`}
+                  className="font-semibold underline"
+                >Sydney</Link>, <Link
+                  href={`/services/house-demolition/melbourne/`}
+                  className="font-semibold underline"
+                >Melbourne</Link>, <Link
+                  href={`/services/house-demolition/perth/`}
+                  className="font-semibold underline"
+                >Perth</Link>, <Link
+                  href={`/services/house-demolition/brisbane/`}
+                  className="font-semibold underline"
+                >Brisbane</Link>, <Link
+                  href={`/services/house-demolition/adelaide/`}
+                  className="font-semibold underline"
+                >Adelaide</Link> etc.
           </p>
+
 
           <div className="mt-10">
             <a

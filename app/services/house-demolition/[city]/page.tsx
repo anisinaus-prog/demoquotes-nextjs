@@ -200,7 +200,11 @@ export default function Page({ params }: { params: { city: string } }) {
           </h2>
           
           <p className="mt-5 text-lg text-orange-50">
-            Looking for demolition quotes in your local area? DemoQuotes helps property owners compare demolition contractors across Sydney. We connect customers with contractors who service areas and surrounding suburbs like <Link
+            Looking for demolition quotes in your local area? DemoQuotes helps property owners compare demolition contractors across Sydney. We connect customers with contractors who service areas and surrounding suburbs like 
+            <Link
+                  href={`/services/house-demolition/sydney/sydney-cbd/`}
+                  className="font-semibold underline"
+                >Sydney CBD</Link>, <Link
                   href={`/services/house-demolition/sydney/blacktown/`}
                   className="font-semibold underline"
                 >Blacktown</Link>, <Link

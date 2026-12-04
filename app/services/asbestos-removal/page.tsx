@@ -467,7 +467,19 @@ export default function AsbestosRemovalPage() {
             removal services in <Link
                   href={`/services/asbestos-removal/sydney/`}
                   className="font-semibold underline"
-                >Sydney</Link>.
+                >Sydney</Link>, <Link
+                  href={`/services/asbestos-removal/melbourne/`}
+                  className="font-semibold underline"
+                >Melbourne</Link>, <Link
+                  href={`/services/asbestos-removal/perth/`}
+                  className="font-semibold underline"
+                >Perth</Link>, <Link
+                  href={`/services/asbestos-removal/brisbane/`}
+                  className="font-semibold underline"
+                >Brisbane</Link>, <Link
+                  href={`/services/asbestos-removal/adelaide/`}
+                  className="font-semibold underline"
+                >Adelaide</Link> etc.
           </p>
 
           <div className="mt-10">
