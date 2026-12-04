@@ -701,7 +701,7 @@ export const suburbLinks: Record<string, string[]> = {
     'manly-beach',
   ],
 
-  'universal-sydney': [
+  'sydney-cbd': [
     'barangaroo',
     'haymarket',
     'pyrmont',
