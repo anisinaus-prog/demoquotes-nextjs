@@ -40,9 +40,45 @@ export default function BlogPost({ params }: Props) {
     notFound();
   }
 
+
+  // Article structured data for Google
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: blog.title,
+    description: blog.description,
+    image: blog.image
+      ? `https://www.demoquotes.com.au/${blog.image}`
+      : undefined,
+    datePublished: blog.publishedAt,
+    dateModified: blog.updatedAt,
+    author: {
+      '@type': 'Organization',
+      name: 'DemoQuotes',
+      url: 'https://www.demoquotes.com.au',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'DemoQuotes',
+      url: 'https://www.demoquotes.com.au',
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://www.demoquotes.com.au/blog/${blog.slug}`,
+    },
+  };
+
   return (
     <main className="bg-white py-16">
       <article className="mx-auto max-w-4xl px-6">
+
+        {/* Article structured data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c'),
+          }}
+        />
 
         <h1 className="text-4xl font-bold text-gray-900 md:text-5xl">
           {blog.title}
@@ -51,6 +87,31 @@ export default function BlogPost({ params }: Props) {
         <p className="mt-4 text-lg text-gray-600">
           {blog.description}
         </p>
+        {/* Publication dates */}
+        <div className="mt-4 text-sm text-gray-500">
+          <span>
+            Published: {' '}
+            <time dateTime={blog.updatedAt}>
+              {new Date(blog.updatedAt).toLocaleDateString('en-AU')}
+            </time>
+          </span>
+        </div>
+
+        {/* Featured Image */}
+        {blog.image && (
+          <div className="mt-8 overflow-hidden rounded-2xl">
+            <Image
+              src={blog.image}
+              alt={blog.title}
+              width={1200}
+              height={630}
+              className="h-auto w-full object-cover"
+              priority
+            />
+          </div>
+        )}
+
+
         {/* Featured Image */} 
         {blog.image && (
           <div className="mt-8 overflow-hidden rounded-2xl">

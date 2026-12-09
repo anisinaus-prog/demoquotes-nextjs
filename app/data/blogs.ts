@@ -5,8 +5,9 @@ export type Blog = {
   keyword?: string;
   image?: string;
   content: string;
+  publishedAt: string;
+  updatedAt: string;
 };
-
 export const blogs: Blog[] = [
 /*
   {
@@ -16,6 +17,8 @@ export const blogs: Blog[] = [
       'Fast and safe concrete removal and excavation services. Compare licensed contractors and get free quotes instantly.',
     keyword: 'concrete removal',
     image: '/images/blog/demolition-quote-house.jpg',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: ``,
   },
 
@@ -34,6 +37,8 @@ Get a demolition quote for your house in Australia. Learn what to include, how t
       'See why asbestos removal is important before demolition, where asbestos may be found, and why licensed professionals should handle asbestos work in Australia.',
     keyword: 'concrete removal',
     image: '/images/blog/Asbestos Removal - where and how.jpg',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 Asbestos removal is an important step to consider before starting a demolition project. Many older homes, sheds and other buildings may contain asbestos. These asbestos materials usullay found in walls, roofs, eaves, bathrooms and other areas. If asbestos is present, it needs to be identified and removed before demolition.
 
@@ -388,6 +393,8 @@ If you need quotes for your property, provide details on the house, site access 
       'Check how to prepare your house for demolition in Australia, including approvals, utilities, asbestos, furniture, neighbours and site preparation',
     keyword:'',
     image:  '/images/blog/prepare house for demolition.jpg',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 Demolishing your house - Getting a demolition quote is an important first step. Once you have chosen a contractor, there are things you need to do before demolition begins. Preparing your house can help avoid delays, extra costs and problems with neighbours.
 
@@ -768,6 +775,8 @@ Ready to start your project? Submit your details through DemoQuotes and connect 
     description:
       'Checklist on what should be included in a demolition quote in Australia, including labour, machinery, asbestos, waste disposal,clean-up and extra costs.',
       image: '/images/blog/Demolition Quote Inclusions Checklist.jpg',
+      publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 Demolition quote should clearly show what work a demolition contractor will do, what is included in the price and what may cost extra. If you are planning to demolish a house in Australia, it is important to understand the quote before you agree to the work.
 
@@ -1076,6 +1085,8 @@ If you are planning a [house demolition in Australia](/blog/how-to-get-a-demolit
     description:
       'Know how to compare demolition quotes in Australia. Check inclusions, exclusions, asbestos, site clean-up, extra costs and contractor details.',
       image: '/images/blog/compare-demolition-quotes.jpg',
+      publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 Demolition quotes can look different, even when several contractors are quoting for the same house. One contractor may give you a lower price, while another may charge more but include extra work such as hazardous waste removal, site clean-up, or concrete removal. This is why it is important to compare demolition quotes carefully before choosing a contractor. 
     
@@ -1297,6 +1308,8 @@ If you are ready to start your demolition project, **submit your project to Demo
     description:
       'Get a demolition quote for your house in Australia. Learn what to include, how to compare quotes, asbestos costs, permits and contractor checks.',
     image: '/images/blog/demolition quote process.jpg',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
       content: 
       
       `A demolition quote is one of the first things you will need if you are planning to knock down an old house and rebuild. Getting a clear quote helps you understand the likely cost, what work is included, and what you may need to organise yourself.
@@ -1531,6 +1544,8 @@ Don't compare prices alone. Compare the work included in each demolition quote s
     title: 'Do I Need a Demolition Permit?',
     description:
       'Need a demolition permit in Australia? When council approval is required, how to apply, and how it affects your demolition quotes',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 
 A demolition permit is something almost every Aussie homeowner needs before they knock down a house. Maybe you're planning to pull down an old home, or a run-down building. Either way, it's important to know the rules first. This helps your project run smoothly, with no hold-ups.
@@ -1613,6 +1628,8 @@ Getting a demolition permit is one of the most important steps before any house 
     title: 'How Long Does It Take to Demolish a House?',
     description:
       'Curious how long a house demolition takes? See the full demolition timeline in Australia, from permits and asbestos removal to clean-up, plus quote tips',
+      publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `A demolition timeline is one of the first things Aussie homeowners want to know before they knock down a house. Maybe you're building a new home, or maybe you're clearing an old block. Either way, knowing this early helps you plan your build. It also helps you avoid delays later on.
 
 In this guide, we'll walk you through the usual demolition process in Australia. We'll show you how long each step takes, and what can make your demolition timeline shorter or longer. We'll also share tips to help you get the right demolition quotes for your project.
@@ -1689,6 +1706,8 @@ Your demolition timeline depends on a few key things: permits, asbestos, site ac
     title: 'How Much Does House Demolition Cost in Australia? (2026 Guide)',
     description:
       'Find out what drives demolition cost in Australia, from house size and location to asbestos and site access. Compare demolition quotes and budget smart',
+    publishedAt: '2026-11-21T09:00:00+11:00',
+    updatedAt: '2026-12-09T09:00:00+11:00',
     content: `
 Demolition cost is the first thing most Aussie homeowners want to know before they pull down an old house. Maybe you're clearing a block to build a new home, or getting rid of a run-down house. Either way, it helps to know this cost early on. This way, you can plan your budget and won't get any nasty surprises later.
 
